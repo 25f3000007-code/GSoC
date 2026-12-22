@@ -10,19 +10,23 @@ issues = [
 # Task 1 Display all open issues 
 
 def get_open_issue(issues):
+    open_issues = []
     for item in issues:
         if item["status"] == "open":
-            print(item["title"])
+            open_issues.append(item["title"])
+    return open_issues
 
-get_open_issue(issues)
+print(get_open_issue(issues))
 
 def get_high_priority_issues(issues):
+    high_priority = []
     for item in issues:
             if item["priority"] == "high":
-                print(item["title"])
+                high_priority.append(item["title"])
+    return high_priority
 
 print("----------------------HIGH PRIORITY ISSUES--------------------------------")
-get_high_priority_issues(issues)
+print(get_high_priority_issues(issues))
 
 def count_open_issues(issues):
     count = 0
