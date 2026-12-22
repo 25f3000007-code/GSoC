@@ -56,7 +56,7 @@ A beginner Python project that processes GitHub-style issue data using lists, di
 ## `05` — Repository Structure
 
 ```text
-PYTHON.exe/
+GSOC.exe/
 │
 ├── Lessons/
 │   ├── Lesson-01/
