@@ -240,3 +240,18 @@ I can now iterate through a list of dictionaries, filter records using condition
 ### Next Lesson
 
 **Lesson 03 — Working with Strings, Files and Exceptions.**
+
+## End of Day — 22 December 2026
+
+Day 1 is complete. The following targets are planned for Day 2:
+
+### Day 2 Targets — Strings, Files and Exceptions
+
+- [ ] Review string indexing and slicing.
+- [ ] Practice common string methods and formatted strings.
+- [ ] Open and read text files.
+- [ ] Write and append text to files.
+- [ ] Use `with open(...)` to manage files safely.
+- [ ] Handle expected errors with `try` and `except`.
+- [ ] Learn when to use `else`, `finally`, and `raise` in exception handling.
+- [ ] Complete a small practice task combining file operations and error handling.
