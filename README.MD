@@ -1,0 +1,94 @@
+# `PYTHON.exe` — The Learning Journey
+
+\<p align="center">   \<img src="[https://img.shields.io/badge/STATUS-IN_PROGRESS-00C853?style=for-the-badge&labelColor=111111](https://img.shields.io/badge/STATUS-IN_PROGRESS-00C853?style=for-the-badge\&labelColor=111111)" />   \<img src="[https://img.shields.io/badge/PYTHON-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white&labelColor=111111](https://img.shields.io/badge/PYTHON-3.x-3776AB?style=for-the-badge\&logo=python\&logoColor=white\&labelColor=111111)" />   \<img src="[https://img.shields.io/badge/GOAL-GSoC_2027-4285F4?style=for-the-badge&labelColor=111111](https://img.shields.io/badge/GOAL-GSoC_2027-4285F4?style=for-the-badge\&labelColor=111111)" /> \</p>
+
+\<p align="center">   \<i>Learning to code. Building to understand. Contributing to create.\</i> \</p>
+
+---
+
+## `01` — About
+
+This repository documents my journey from Python fundamentals to real-world software development.
+
+The objective isn't just to learn syntax. It's to develop problem-solving skills, write independent code, understand existing projects, and eventually contribute to open-source software.
+
+**Primary target:** Google Summer of Code (GSoC)
+**Learning approach:** Concepts → Exercises → Projects → Open Source
+
+## `02` — Tech Stack
+
+| Technology   | Purpose                           |
+| ------------ | --------------------------------- |
+| Python       | Primary programming language      |
+| Git & GitHub | Version control and collaboration |
+| VS Code      | Development environment           |
+
+## `03` — Learning Progress
+
+| Lesson | Topics                      | Status     |
+| ------ | --------------------------- | ---------- |
+| 01     | Functions & Dictionaries    | ✅ Complete |
+| 02     | Lists, Loops & Conditions   | ✅ Complete |
+| 03     | Strings, Files & Exceptions | ⏳ Upcoming |
+| 04     | Modules & Packages          | 🔒 Locked  |
+| 05     | Object-Oriented Programming | 🔒 Locked  |
+| 06     | APIs & JSON                 | 🔒 Locked  |
+| 07     | Testing & Debugging         | 🔒 Locked  |
+| 08     | Practical Python Projects   | 🔒 Locked  |
+
+*Progress will be updated as each lesson is completed.*
+
+## `04` — Projects
+
+### GitHub Issue Analyzer
+
+A beginner Python project that processes GitHub-style issue data using lists, dictionaries, loops, and conditional statements.
+
+**Features**
+
+- Extract open issues.
+- Filter high-priority issues.
+- Count open issues.
+- Return reusable results through functions.
+
+**Concepts applied:** Lists · Dictionaries · Loops · Conditions · Functions
+
+## `05` — Repository Structure
+
+```text
+PYTHON.exe/
+│
+├── Lessons/
+│   ├── Lesson-01/
+│   ├── Lesson-02/
+│   └── Lesson-03/
+│
+├── Projects/
+│   └── GitHub-Issue-Analyzer/
+│
+├── Notes/
+│
+└── README.md
+```
+
+## `06` — The Road Ahead
+
+- [x] Understand Python functions and dictionaries.
+- [x] Work with lists, loops and conditions.
+- [ ] Build confidence writing code independently.
+- [ ] Learn file handling and exception handling.
+- [ ] Build practical Python projects.
+- [ ] Explore open-source repositories.
+- [ ] Make meaningful open-source contributions.
+
+## `07` — Philosophy
+
+> Don't just copy code. Understand the logic, write it yourself, break it, debug it, and build something useful.
+
+---
+
+\<p align="center">
+&#x20; \<b>ONE COMMIT AT A TIME.\</b>
+&#x20; \<br/>
+&#x20; \<sub>Documenting the process. Building the skill.\</sub>
+\</p>
