@@ -63,10 +63,8 @@ GSOC.exe/
 │   ├── Lesson-02/
 │   └── Lesson-03/
 │
-├── Projects/
-│   └── GitHub-Issue-Analyzer/
 │
-├── Notes/
+├── LOG.MD
 │
 └── README.md
 ```
