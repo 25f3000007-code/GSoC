@@ -12,14 +12,14 @@ def read_issue():
             return content
 
 try:
-    print(read_issue())
+    result = read_issue()
     
 
 except FileNotFoundError:
     print("There is no issue log file")
 
 else:
-    print(read_issue())
+    print(result)
 
 finally:
     print("Code Executed")

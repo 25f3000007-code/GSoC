@@ -291,3 +291,31 @@ Key operations:
 - Used `file.write(f"{issue} \n")` to save formatted text.
 - Used `with open("issue_log.txt", "r")` to open the file for reading.
 - Used `file.read()` to retrieve and print the saved issue log.
+
+## Lesson 03 — Completion Update
+
+**Status:** Core concepts completed  
+**Date:** 23 December 2026
+
+### Core Concepts
+
+| Component | Assessment |
+|---|---|
+| String Analyzer | Passed |
+| File writing | Passed |
+| File reading | Passed |
+| Exception handling | Passed |
+| Final concept check | 2/2 |
+
+### Strengths
+
+- Writing reusable functions.
+- Understanding file modes.
+- Returning values from functions.
+- Applying exception handling.
+
+### Improvements
+
+- Maintain consistent indentation.
+- Use cleaner string formatting.
+- Test error conditions independently.
