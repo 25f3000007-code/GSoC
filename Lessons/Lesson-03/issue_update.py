@@ -6,3 +6,9 @@ def save_issue(issue):
 
 save_issue(issue)
 
+def read_issue():
+    with open("issue_log.txt", "r") as file:
+        content = file.read()
+        return content
+
+print(read_issue())
