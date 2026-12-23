@@ -249,9 +249,9 @@ Day 1 is complete. The following targets are planned for Day 2:
 
 - [ ] Review string indexing and slicing.
 - [ ] Practice common string methods and formatted strings.
-- [ ] Open and read text files.
-- [ ] Write and append text to files.
-- [ ] Use `with open(...)` to manage files safely.
+- [x] Open and read text files.
+- [x] Write and append text to files.
+- [x] Use `with open(...)` to manage files safely.
 - [ ] Handle expected errors with `try` and `except`.
 - [ ] Learn when to use `else`, `finally`, and `raise` in exception handling.
 - [ ] Complete a small practice task combining file operations and error handling.
@@ -274,3 +274,20 @@ Day 1 is complete. The following targets are planned for Day 2:
 ### Learning Outcome
 
 I can access characters and slices, use string methods and f-strings, measure strings with `len()`, and understand basic tuple usage.
+
+## Lesson 03 — File Operations
+
+**Status:** Practiced  
+**Date:** 23 December 2026  
+
+### Practical Exercise: Issue Log
+
+Practiced writing issue titles to `issue_log.txt` with append mode and reading the complete file with read mode.
+
+Key operations:
+
+- Used `input()` to receive an issue title.
+- Used `with open("issue_log.txt", "a")` to append issue titles.
+- Used `file.write(f"{issue} \n")` to save formatted text.
+- Used `with open("issue_log.txt", "r")` to open the file for reading.
+- Used `file.read()` to retrieve and print the saved issue log.
