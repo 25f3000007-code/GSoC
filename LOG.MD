@@ -275,47 +275,156 @@ Day 1 is complete. The following targets are planned for Day 2:
 
 I can access characters and slices, use string methods and f-strings, measure strings with `len()`, and understand basic tuple usage.
 
-## Lesson 03 — File Operations
+## Lesson 03 — Strings, File Handling & Exceptions
 
-**Status:** Practiced  
+**Status:** Completed  
 **Date:** 23 December 2026  
+**Project:** Issue Log Manager  
+**Assessment:** 9.2/10
 
-### Practical Exercise: Issue Log
+### Topics Covered
 
-Practiced writing issue titles to `issue_log.txt` with append mode and reading the complete file with read mode.
+- String indexing and slicing.
+- String methods: `strip()`, `lower()`, `upper()`, `replace()`, `split()`, and `find()`.
+- F-strings and formatted output.
+- Tuples and multiple return values.
+- File handling with `open()`, `read()`, `write()`, and `with`.
+- File modes: `r`, `w`, and `a`.
+- Exception handling with `try`, `except`, `else`, and `finally`.
+- Handling `FileNotFoundError` and `ValueError`.
 
-Key operations:
+### String Practice
 
-- Used `input()` to receive an issue title.
-- Used `with open("issue_log.txt", "a")` to append issue titles.
-- Used `file.write(f"{issue} \n")` to save formatted text.
-- Used `with open("issue_log.txt", "r")` to open the file for reading.
-- Used `file.read()` to retrieve and print the saved issue log.
+I created a string analyzer that cleans an issue title and returns both the normalized title and its length.
 
-## Lesson 03 — Completion Update
+```python
+def analyze_issue_title(title):
+    result = title.strip().lower()
+    count = len(result)
+    return (result, count)
 
-**Status:** Core concepts completed  
-**Date:** 23 December 2026
+print(analyze_issue_title("  LOGIN BUG  "))
+```
 
-### Core Concepts
+**Learning takeaway:** Tuple return values allow one function to return multiple related values. String methods can be chained or combined to normalize and process user input.
 
-| Component | Assessment |
-|---|---|
-| String Analyzer | Passed |
-| File writing | Passed |
-| File reading | Passed |
-| Exception handling | Passed |
-| Final concept check | 2/2 |
+### File Operations Practice
+
+I practiced appending issue titles to a text file and reading the saved log.
+
+```python
+issue = input("Issue Title: ")
+
+def save_issue(issue):
+    with open("issue_log.txt", "a") as file:
+        file.write(f"{issue}\n")
+
+def read_issue():
+    with open("issue_log.txt", "r") as file:
+        return file.read()
+
+save_issue(issue)
+print(read_issue())
+```
+
+Key file-handling concepts:
+
+- `"a"` creates the file when necessary and appends new text.
+- `"r"` reads existing text and raises `FileNotFoundError` if the file does not exist.
+- `"w"` creates or overwrites a file.
+- `with open(...)` closes the file automatically after the block finishes.
+
+### Exception Handling Practice
+
+I used a `try-except-else-finally` block to handle a missing issue log gracefully.
+
+```python
+try:
+    result = read_issue()
+except FileNotFoundError:
+    print("There is no issue log file")
+else:
+    print(result)
+finally:
+    print("Code Executed")
+```
+
+**Learning takeaway:** `try` contains operations that might fail, `except` handles expected errors, `else` runs only after a successful `try`, and `finally` always runs.
+
+### Practical Project: Issue Log Manager
+
+Built a command-line application that adds issues to `issue.txt`, reads previously saved issues, and provides menu navigation.
+
+```python
+def read_issue():
+    try:
+        with open("issue.txt", "r") as file:
+            out = file.read()
+    except FileNotFoundError:
+        return "There is No Log File Yet"
+    else:
+        return out
+
+
+def add_issue(name):
+    try:
+        with open("issue.txt", "a") as file:
+            file.write(f"{name}\n")
+    except FileNotFoundError:
+        return "There is no file yet"
+    else:
+        return "Issue added successfully"
+```
+
+The menu accepts numeric input, calls the appropriate function, and handles non-numeric input with `ValueError`:
+
+```python
+choice = 0
+
+while choice != 3:
+    try:
+        choice = int(input(
+            "1. Add Issue\n"
+            "2. View Issue\n"
+            "3. Exit\n"
+        ))
+
+        if choice == 1:
+            issue = input("Enter the issue label: ")
+            print(add_issue(issue))
+        elif choice == 2:
+            print(read_issue())
+        elif choice == 3:
+            print("Exiting...")
+        else:
+            print("Invalid Choice")
+    except ValueError:
+        print("Wrong Input")
+```
 
 ### Strengths
 
-- Writing reusable functions.
-- Understanding file modes.
-- Returning values from functions.
-- Applying exception handling.
+- Understands function separation and return values.
+- Can persist and retrieve text with file operations.
+- Understands exception handling and control flow.
+- Successfully combines strings, files, functions, loops, conditions, and input validation.
 
-### Improvements
+### Areas for Improvement
 
-- Maintain consistent indentation.
-- Use cleaner string formatting.
-- Test error conditions independently.
+- Use consistent function names and naming conventions.
+- Use f-strings and return strings consistently.
+- Correct small typos in messages and function names.
+- Validate empty input and menu choices more thoroughly.
+- Keep exception handling specific and test missing-file behavior independently.
+
+### Learning Takeaways
+
+- Text files provide simple persistent storage for data between program runs.
+- Context managers keep file operations safe and prevent resource leaks.
+- Expected exceptions should be handled with specific `except` blocks.
+- Returning messages and data from functions makes the command-line interface easier to test.
+- Input validation is necessary because `input()` always returns text.
+
+**Final Assessment:** 9.2/10
+
+**Next Milestone:** Lesson 04 — Object-Oriented Programming (OOP).
