@@ -255,3 +255,22 @@ Day 1 is complete. The following targets are planned for Day 2:
 - [ ] Handle expected errors with `try` and `except`.
 - [ ] Learn when to use `else`, `finally`, and `raise` in exception handling.
 - [ ] Complete a small practice task combining file operations and error handling.
+
+## Lesson 03 — Part 1: Strings
+
+**Status:** Passed  
+**Date:** 23 December 2026  
+**Coding exercise score:** 10/10
+
+### Concepts Passed
+
+- String indexing and negative indexing.
+- String slicing.
+- Common string methods.
+- F-strings.
+- Using `len()`.
+- Working with tuples.
+
+### Learning Outcome
+
+I can access characters and slices, use string methods and f-strings, measure strings with `len()`, and understand basic tuple usage.
