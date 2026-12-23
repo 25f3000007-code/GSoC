@@ -159,7 +159,7 @@ This is an important concept when working with real Python libraries.
 ## Lesson 02 — Lists, Loops, Conditions & List Comprehensions
 
 **Status:** Completed  
-**Date:** 22 December 2026  
+**Date:** 22 December 2026
 **Track:** GSoC 2027 Preparation — Python Fundamentals
 
 ### Concepts Learned
@@ -259,7 +259,7 @@ Day 1 is complete. The following targets are planned for Day 2:
 ## Lesson 03 — Part 1: Strings
 
 **Status:** Passed  
-**Date:** 23 December 2026  
+**Date:** 23 December 2026
 **Coding exercise score:** 10/10
 
 ### Concepts Passed
@@ -278,8 +278,8 @@ I can access characters and slices, use string methods and f-strings, measure st
 ## Lesson 03 — Strings, File Handling & Exceptions
 
 **Status:** Completed  
-**Date:** 23 December 2026  
-**Project:** Issue Log Manager  
+**Date:** 23 December 2026
+**Project:** Issue Log Manager
 **Assessment:** 9.2/10
 
 ### Topics Covered
@@ -319,12 +319,12 @@ def save_issue(issue):
     with open("issue_log.txt", "a") as file:
         file.write(f"{issue}\n")
 
-def read_issue():
+def read_issues():
     with open("issue_log.txt", "r") as file:
         return file.read()
 
 save_issue(issue)
-print(read_issue())
+print(read_issues())
 ```
 
 Key file-handling concepts:
@@ -340,7 +340,7 @@ I used a `try-except-else-finally` block to handle a missing issue log gracefull
 
 ```python
 try:
-    result = read_issue()
+    result = read_issues()
 except FileNotFoundError:
     print("There is no issue log file")
 else:
@@ -356,24 +356,22 @@ finally:
 Built a command-line application that adds issues to `issue.txt`, reads previously saved issues, and provides menu navigation.
 
 ```python
-def read_issue():
+def read_issues():
     try:
-        with open("issue.txt", "r") as file:
-            out = file.read()
+        with ISSUE_FILE.open("r", encoding="utf-8") as file:
+            return file.read()
     except FileNotFoundError:
-        return "There is No Log File Yet"
-    else:
-        return out
+        return "There is no log file yet"
 
 
 def add_issue(name):
-    try:
-        with open("issue.txt", "a") as file:
-            file.write(f"{name}\n")
-    except FileNotFoundError:
-        return "There is no file yet"
-    else:
-        return "Issue added successfully"
+    name = name.strip()
+    if not name:
+        return "Issue cannot be empty"
+
+    with ISSUE_FILE.open("a", encoding="utf-8") as file:
+        file.write(f"{name}\n")
+    return "Issue added successfully"
 ```
 
 The menu accepts numeric input, calls the appropriate function, and handles non-numeric input with `ValueError`:
@@ -393,13 +391,30 @@ while choice != 3:
             issue = input("Enter the issue label: ")
             print(add_issue(issue))
         elif choice == 2:
-            print(read_issue())
+            print(read_issues())
         elif choice == 3:
             print("Exiting...")
         else:
             print("Invalid Choice")
     except ValueError:
         print("Wrong Input")
+```
+
+### Testing
+
+The Issue Log Manager has focused `unittest` cases covering:
+
+| Test case | Expected result |
+|---|---|
+| Missing `issue.txt` | Return a clear no-log-file message |
+| Add `"  Login bug  "` | Create the file and save `"Login bug\n"` |
+| Add an empty or whitespace-only label | Reject the issue without creating a file |
+| Enter non-numeric menu input | Return `None` and display `"Wrong Input"` |
+
+Run the tests from the project directory:
+
+```powershell
+python -m unittest test_issue_dashboard.py
 ```
 
 ### Strengths
@@ -411,11 +426,9 @@ while choice != 3:
 
 ### Areas for Improvement
 
-- Use consistent function names and naming conventions.
-- Use f-strings and return strings consistently.
-- Correct small typos in messages and function names.
-- Validate empty input and menu choices more thoroughly.
-- Keep exception handling specific and test missing-file behavior independently.
+- Keep function names consistent and describe their behavior clearly.
+- Add tests as behavior grows beyond the initial project.
+- Continue validating edge cases such as file permissions and invalid menu choices.
 
 ### Learning Takeaways
 
@@ -427,4 +440,95 @@ while choice != 3:
 
 **Final Assessment:** 9.2/10
 
-**Next Milestone:** Lesson 04 — Object-Oriented Programming (OOP).
+**Next Milestone:** Lesson 04 — Modules & Packages.
+
+## AI-Integrated Development Workflow
+
+**Date:** 23 December 2026
+**Project:** Issue Log Manager
+**Tools:** ChatGPT, GitHub Copilot Agent, GitHub
+
+### Development Approach
+
+I am experimenting with an AI-integrated software development workflow instead of relying exclusively on manual implementation or AI-generated code.
+
+The development process followed this cycle:
+
+1. **Fundamentals-first learning:** Learned Python concepts and implemented the initial Issue Log Manager independently through practical exercises.
+2. **AI-assisted code review:** Used ChatGPT to identify code-quality improvements, unnecessary exception handling, naming inconsistencies and missing testing coverage.
+3. **Agent-assisted implementation:** Used GitHub Copilot Agent to implement the suggested improvements directly in the repository.
+4. **Project refinement:** Updated the project structure, implementation, tests and documentation.
+5. **Continuous learning:** Retained AI-generated test cases as learning material to revisit and understand progressively.
+
+### Changes Implemented with GitHub Copilot Agent
+
+- `README.MD`: Marked Lesson 03 as completed and corrected the learning roadmap.
+- `IssueDashboard.py`: Removed unnecessary append-mode exception handling and standardized function names.
+- `test_issue_dashboard.py`: Added four focused unit tests.
+- `LOG.MD`: Documented testing cases and aligned Lesson 04 with Modules & Packages.
+
+### Current Learning Status
+
+I can independently implement basic Python functions, loops, conditions, file handling and exception handling.
+
+However, I am still developing my understanding of unit testing and automated test structures. I currently cannot independently explain every test in `test_issue_dashboard.py`.
+
+These tests are being retained as a learning reference rather than treated as proof of complete testing knowledge.
+
+### Unit-Test Example
+
+The test file uses `unittest` to verify one behavior at a time. Temporary storage prevents tests from modifying the repository's real `issue.txt` file.
+
+```python
+def test_read_missing_file(self):
+    with patch.object(IssueDashboard, "ISSUE_FILE", self.issue_file):
+        self.assertEqual(
+            IssueDashboard.read_issues(),
+            "There is no log file yet",
+        )
+```
+
+**Code concepts demonstrated:**
+
+- `unittest.TestCase` groups related tests.
+- `setUp()` creates temporary test resources before each test.
+- `tearDown()` removes those resources after each test.
+- `patch.object()` temporarily replaces the issue-file path.
+- `assertEqual()` verifies that actual behavior matches the expected result.
+
+### Implementation Example
+
+Append mode can create the file automatically, so append operations do not need `FileNotFoundError` handling.
+
+```python
+def add_issue(name):
+    name = name.strip()
+    if not name:
+        return "Issue cannot be empty"
+
+    with ISSUE_FILE.open("a", encoding="utf-8") as file:
+        file.write(f"{name}\n")
+    return "Issue added successfully"
+```
+
+This function also validates empty input before opening or creating the issue file.
+
+### Development Philosophy
+
+My intended workflow is:
+
+**Learn → Implement → Review → Delegate → Verify → Understand → Document**
+
+The objective is not to let AI replace programming fundamentals, but to use AI agents to improve development speed, code quality and exposure to professional engineering practices.
+
+I remain responsible for understanding the requirements, reviewing changes, verifying implementations and progressively learning the concepts behind AI-assisted modifications.
+
+### Future Learning Objectives
+
+- Understand the structure and purpose of every unit test.
+- Learn assertions, test cases and test-driven development fundamentals.
+- Become comfortable reviewing Git diffs and agent-generated changes.
+- Learn debugging and software testing independently.
+- Apply AI agents to progressively larger development tasks.
+
+**Key Principle:** AI can assist with implementation, but engineering understanding and ownership must remain with me.

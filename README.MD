@@ -29,7 +29,7 @@ The objective isn't just to learn syntax. It's to develop problem-solving skills
 | ------ | --------------------------- | ---------- |
 | 01     | Functions & Dictionaries    | ✅ Complete |
 | 02     | Lists, Loops & Conditions   | ✅ Complete |
-| 03     | Strings, Files & Exceptions | ⏳ Upcoming |
+| 03     | Strings, Files & Exceptions | ✅ Complete |
 | 04     | Modules & Packages          | 🔒 Locked  |
 | 05     | Object-Oriented Programming | 🔒 Locked  |
 | 06     | APIs & JSON                 | 🔒 Locked  |
@@ -53,6 +53,19 @@ A beginner Python project that processes GitHub-style issue data using lists, di
 
 **Concepts applied:** Lists · Dictionaries · Loops · Conditions · Functions
 
+### Issue Log Manager
+
+A command-line project that adds issue labels to a persistent text file and retrieves the saved issue log.
+
+**Features**
+
+- Add issue labels through a menu.
+- Read issues from `issue.txt`.
+- Handle missing files and invalid numeric input.
+- Keep file operations inside reusable functions.
+
+**Concepts applied:** Strings · File handling · Exceptions · Functions · Loops · Conditions
+
 ## `05` — Repository Structure
 
 ```text
@@ -74,8 +87,8 @@ GSOC.exe/
 - [x] Understand Python functions and dictionaries.
 - [x] Work with lists, loops and conditions.
 - [ ] Build confidence writing code independently.
-- [ ] Learn file handling and exception handling.
-- [ ] Build practical Python projects.
+- [x] Learn file handling and exception handling.
+- [x] Build practical Python projects.
 - [ ] Explore open-source repositories.
 - [ ] Make meaningful open-source contributions.
 
