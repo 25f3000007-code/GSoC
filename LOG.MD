@@ -532,3 +532,62 @@ I remain responsible for understanding the requirements, reviewing changes, veri
 - Apply AI agents to progressively larger development tasks.
 
 **Key Principle:** AI can assist with implementation, but engineering understanding and ownership must remain with me.
+
+## Lesson 04 — Modules & Packages
+
+**Status:** Completed  
+**Date:** 24 December 2026  
+**Final Score:** 9.4/10  
+**Project:** Mini Developer Toolkit
+
+### Topics Covered
+
+- Python modules and their purpose.
+- Built-in functions versus standard library modules.
+- `import`, `from ... import`, and aliases.
+- Creating custom modules.
+- Python packages and folder structures.
+- `__init__.py` and relative imports.
+- Separating program responsibilities across modules.
+
+### Practical Work
+
+1. Created `student.py` and imported its function into `main.py`.
+2. Practised standard library modules using `math` and `random`.
+3. Created custom modules and imported their functions.
+4. Built the Mini Developer Toolkit using a package-based structure.
+
+### Capstone Features
+
+- Text Analyzer — counts words and characters.
+- Number Utility — calculates square roots and checks even or odd values.
+- Random Generator — generates a random number from 1 to 100.
+- Main menu interface.
+- Package-level function imports through `toolkit/__init__.py`.
+
+### Assessment
+
+| Area | Result |
+|---|---|
+| Module fundamentals | 4/4 |
+| Import styles | Completed |
+| Standard library concept check | Correct |
+| Custom modules | Completed |
+| Packages and `__init__.py` | 3/3 |
+| Final assessment MCQs | 5/5 |
+| Code prediction | Correct |
+| Package import prediction | Correct |
+| Student module exercise | 10/10 |
+| Mini Developer Toolkit | 9/10 |
+
+### Key Learning
+
+Modules help organize reusable code, while packages group related modules into a structured project. Separating responsibilities improves maintainability and makes code easier to reuse.
+
+`main.py` manages the program flow, while each toolkit module handles a focused responsibility. When `main.py` imports `toolkit`, Python loads the package and the functions exposed through `toolkit/__init__.py` become available to the application.
+
+### Reflection
+
+I learned to organize a Python project across multiple files and packages. I also practised debugging import paths and module filenames, using aliases and exposing package functions through `__init__.py`.
+
+**Next focus:** Object-Oriented Programming — Lesson 05.

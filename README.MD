@@ -30,8 +30,8 @@ The objective isn't just to learn syntax. It's to develop problem-solving skills
 | 01     | Functions & Dictionaries    | ✅ Complete |
 | 02     | Lists, Loops & Conditions   | ✅ Complete |
 | 03     | Strings, Files & Exceptions | ✅ Complete |
-| 04     | Modules & Packages          | 🔒 Locked  |
-| 05     | Object-Oriented Programming | 🔒 Locked  |
+| 04     | Modules & Packages          | ✅ Complete |
+| 05     | Object-Oriented Programming | 🔓 Next     |
 | 06     | APIs & JSON                 | 🔒 Locked  |
 | 07     | Testing & Debugging         | 🔒 Locked  |
 | 08     | Practical Python Projects   | 🔒 Locked  |
@@ -66,6 +66,19 @@ A command-line project that adds issue labels to a persistent text file and retr
 
 **Concepts applied:** Strings · File handling · Exceptions · Functions · Loops · Conditions
 
+### Mini Developer Toolkit
+
+A package-based command-line project that organizes reusable text, number and random utilities across separate modules.
+
+**Features**
+
+- Analyze text by counting words and characters.
+- Calculate square roots and check even or odd numbers.
+- Generate a random number from 1 to 100.
+- Run the utilities through a main menu.
+
+**Concepts applied:** Modules · Packages · Imports · Aliases · `__init__.py` · Separation of concerns
+
 ## `05` — Repository Structure
 
 ```text
@@ -74,7 +87,8 @@ GSOC.exe/
 ├── Lessons/
 │   ├── Lesson-01/
 │   ├── Lesson-02/
-│   └── Lesson-03/
+│   ├── Lesson-03/
+│   └── Lesson-04/
 │
 │
 ├── LOG.MD
@@ -89,6 +103,8 @@ GSOC.exe/
 - [ ] Build confidence writing code independently.
 - [x] Learn file handling and exception handling.
 - [x] Build practical Python projects.
+- [x] Organize reusable code with modules and packages.
+- [ ] Begin Object-Oriented Programming with classes and objects.
 - [ ] Explore open-source repositories.
 - [ ] Make meaningful open-source contributions.
 
