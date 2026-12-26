@@ -1,19 +1,30 @@
-class PythonDeveloper:
-    def write_code(self):
-        print("Writing Python code")
+class Developer:
+    def __init__(self, username, language):
+        self.username = username
+        self.language = language
+        
+    def writeCode(self):
+        print("Writing Generic Code")
 
+class PythonDeveloper(Developer):
+    def __init__(self, username, language):
+        super().__init__(username, language)
 
-class JavaDeveloper:
-    def write_code(self):
-        print("Writing Java code")
+    def writeCode(self):
+        print(f"Writing {self.language} Code")
 
+class JavaDeveloper(Developer):
+    def __init__(self, username, language):
+        super().__init__(username, language)
+
+    def writeCode(self):
+        print(f"Writing {self.language} Code")
 
 def start_coding(developer):
-    developer.write_code()
+    return developer.writeCode()
 
-
-dev1 = PythonDeveloper()
-dev2 = JavaDeveloper()
+dev1 = PythonDeveloper("Aditya", 'Python')
+dev2 = JavaDeveloper("Harsh", "Java")
 
 start_coding(dev1)
 start_coding(dev2)
