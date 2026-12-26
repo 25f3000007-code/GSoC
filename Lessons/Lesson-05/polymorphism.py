@@ -8,8 +8,12 @@ class JavaDeveloper:
         print("Writing Java code")
 
 
+def start_coding(developer):
+    developer.write_code()
+
+
 dev1 = PythonDeveloper()
 dev2 = JavaDeveloper()
 
-dev1.write_code()
-dev2.write_code()
+start_coding(dev1)
+start_coding(dev2)
