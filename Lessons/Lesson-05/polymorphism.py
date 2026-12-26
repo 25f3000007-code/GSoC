@@ -10,15 +10,11 @@ class PythonDeveloper(Developer):
     def __init__(self, username, language):
         super().__init__(username, language)
 
-    def writeCode(self):
-        print(f"Writing {self.language} Code")
 
 class JavaDeveloper(Developer):
     def __init__(self, username, language):
         super().__init__(username, language)
 
-    def writeCode(self):
-        print(f"Writing {self.language} Code")
 
 def start_coding(developer):
     return developer.writeCode()
