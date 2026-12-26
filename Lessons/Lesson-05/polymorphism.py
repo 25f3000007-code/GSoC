@@ -4,7 +4,7 @@ class Developer:
         self.language = language
         
     def writeCode(self):
-        print("Writing Generic Code")
+        print(f"Writing {self.language} Code")
 
 class PythonDeveloper(Developer):
     def __init__(self, username, language):
@@ -25,6 +25,8 @@ def start_coding(developer):
 
 dev1 = PythonDeveloper("Aditya", 'Python')
 dev2 = JavaDeveloper("Harsh", "Java")
+dev3 = Developer("Rahul", "Generic")
 
 start_coding(dev1)
 start_coding(dev2)
+start_coding(dev3)
