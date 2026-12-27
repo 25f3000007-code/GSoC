@@ -10,7 +10,7 @@ class Developer:
         return self.__username
     
     def introduce(self):
-        return (f'Username: {self.__username}\n Language:{self.language}')
+        return (f'Username: {self.__username}\nLanguage:{self.language}\nPlatform: {self.platform}') 
 
     def set_username(self, name):
         if name == "":
