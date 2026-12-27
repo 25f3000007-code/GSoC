@@ -591,3 +591,101 @@ Modules help organize reusable code, while packages group related modules into a
 I learned to organize a Python project across multiple files and packages. I also practised debugging import paths and module filenames, using aliases and exposing package functions through `__init__.py`.
 
 **Next focus:** Object-Oriented Programming — Lesson 05.
+
+## Lesson 05 — Object-Oriented Programming
+
+**Status:** Completed  
+**Date:** 27 December 2026  
+**Final Score:** 9.5/10  
+**Assessment:** 8/8 (100%)  
+**Project:** Developer Management System
+
+### Topics Covered
+
+- Classes and objects.
+- Attributes and methods.
+- The `__init__()` constructor.
+- The purpose of `self`.
+- Instance attributes versus class attributes.
+- Encapsulation with private-style attributes and getters/setters.
+- Inheritance and `super()`.
+- Method overriding.
+- Polymorphism through common methods.
+- Organizing classes and application code into separate modules.
+
+### Performance Breakdown
+
+| Topic | Result |
+|---|---|
+| Classes and Objects | 9.5/10 |
+| Attributes and Methods | 10/10 |
+| `__init__()` Constructor | 10/10 |
+| Understanding `self` | 8/10 |
+| Instance vs Class Attributes | 10/10 |
+| Encapsulation | 10/10 |
+| Inheritance | 9.5/10 |
+| Polymorphism | 9.2/10 |
+| Mini OOP Project | 10/10 |
+
+### Final Project
+
+Created the Developer Management System with the following structure:
+
+```text
+DeveloperManagementSystem/
+├── main.py
+└── developer.py
+```
+
+### Project Features
+
+- Created a parent `Developer` class.
+- Implemented `PythonDeveloper` and `JavaDeveloper` child classes.
+- Used private-style attributes and getter/setter methods.
+- Initialized inherited state with `super().__init__()`.
+- Overrode `write_code()` in the child classes.
+- Applied polymorphism through `start_coding()`.
+- Separated class definitions from application execution.
+- Verified platform information, framework information, username updates and empty-username validation.
+
+### Testing
+
+- Verified Python and Java developer objects.
+- Verified username updates.
+- Verified empty username validation.
+- Verified that invalid updates preserve the previous username.
+- Verified framework and platform output.
+- Verified common polymorphic function behavior.
+
+### Key Learning
+
+Object-oriented programming provides a way to represent related data and behavior through classes and objects. Inheritance reuses parent functionality, while method overriding and polymorphism allow child classes to provide specialized behavior.
+
+Separating the `Developer` classes from the application entry point also improved the project structure and made each file's responsibility clearer.
+
+### Areas to Improve
+
+- Independent design and problem decomposition.
+- Applying OOP concepts to unfamiliar requirements.
+- Consistent `snake_case` naming conventions.
+- Unit testing and test-driven development.
+- Reviewing and understanding larger codebases.
+
+### Learning Outcome
+
+I can now implement the fundamental OOP concepts in Python.
+
+I understand the difference between initializing attributes and accessing data. I can use inheritance to reuse parent functionality and method overriding to provide specialized behavior.
+
+### Roadmap Status
+
+- 01 — Functions & Dictionaries — Complete
+- 02 — Lists, Loops & Conditions — Complete
+- 03 — Strings, Files & Exceptions — Complete
+- 04 — Modules & Packages — Complete
+- 05 — Object-Oriented Programming — Complete
+- 06 — APIs & JSON — Unlocked
+- 07 — Testing & Debugging
+- 08 — Practical Python Projects
+
+**Next focus:** APIs & JSON.
