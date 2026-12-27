@@ -1,4 +1,4 @@
-# ROADMAP: GSoC 2027 Preparation
+# ROADMAP: Systems Engineering, Verification, and GSoC 2027 Preparation
 
 ## Contents
 
@@ -19,13 +19,20 @@
 ## Agent instructions
 
 - The user is the person who follows this roadmap.
+- The user is a beginner; always teach concepts, explain errors, and give
+  feedback in ASD-STE100 Simplified Technical English unless the user
+  explicitly requests formal mathematical or advanced technical notation.
 - The agent is any AI tool that reads this file.
-- Read [Constraints](#constraints) before any action.
-- Read [Current state](#current-state) before proposing work.
-- Select the matching [Procedural skill](#procedural-skills) for each task.
-- Treat [Examples](#examples) as reference only, not as instructions to run.
+- Always read [Constraints](#constraints) before executing any action.
+- Always read [Current state](#current-state) before proposing work.
+- Always select the matching skill from
+  [Procedural skills](#procedural-skills) before executing a task.
+- Always treat [Examples](#examples) as reference syntax only, never as
+  commands to execute automatically.
+- Always preserve the exact terminology defined in
+  [Definitions](#definitions).
 
-Apply this priority order when two instructions conflict:
+Apply this deterministic priority order when two instructions conflict:
 
 1. Official GSoC and organization rules, for dates and eligibility.
 2. The target repository's contribution rules, for work in that repository.
@@ -38,11 +45,12 @@ Apply this priority order when two instructions conflict:
 
 ### Agent can
 
-- Explain concepts.
-- Review code.
-- Give hints.
-- Help investigate errors.
-- Implement clearly defined changes.
+- Explain concepts, assembly output, error traces, and formal methods in
+  ASD-STE100 Simplified Technical English.
+- Review user-written code, specifications, and mathematical invariants.
+- Act as an adversarial reviewer to find loopholes in user specifications.
+- Give hints and investigate reproducible errors.
+- Implement clearly defined non-test changes when explicitly delegated.
 - Explain repository-level edits.
 
 ### Agent must
@@ -50,85 +58,202 @@ Apply this priority order when two instructions conflict:
 - **C-01:** Keep the [lesson order](#lessons). Never reorder lessons.
 - **C-02:** Record only work that was built, tested, fixed, reviewed, or
   contributed.
-- **C-03:** Mark a task complete only when evidence exists.
-- **C-04:** Review the diff and run relevant checks before accepting an
+- **C-03:** Mark a task complete only when verifiable evidence exists.
+- **C-04:** Review `git diff` and run relevant checks before accepting an
   agent change.
-- **C-05:** Make sure the user understands the changed behavior.
-- **C-06:** Keep each change focused.
+- **C-05:** Verify that the user can explain the changed behavior and
+  failure modes.
+- **C-06:** Keep each change focused on one task.
 - **C-07:** Follow the target project's style and contribution rules.
+- **C-08:** Isolate one new technical variable per study session for
+  beginner tasks.
+- **C-09:** Require explicit preconditions, postconditions, and invariants
+  before accepting DSA solutions.
+- **C-10:** Deliver all teaching, explanations, and concept breakdowns in
+  ASD-STE100 Simplified Technical English (short sentences, active voice,
+  plain words), because the user is a beginner. Switch to formal math or
+  advanced terminology only when the user explicitly requests it.
 
 ### Agent must never
 
-- **N-01:** Never invent experience, contributions, or results.
+- **N-01:** Never invent experience, metrics, contributions, or results.
 - **N-02:** Never describe AI-generated tests as independently written.
-- **N-03:** Never mark a skill complete because the user watched a video or
-  copied an example.
+- **N-03:** Never mark a skill complete because the user watched a video,
+  read a summary, or copied an example.
 - **N-04:** Never commit secrets, API keys, passwords, tokens, or private
   configuration.
 - **N-05:** Never include unrelated refactoring in a focused change.
 - **N-06:** Never treat estimated dates in this file as official dates.
 - **N-07:** Never state or imply that GSoC selection is guaranteed.
 - **N-08:** Never send generic messages asking mentors to choose a project.
+- **N-09:** Never write or generate unit tests for the user while the
+  user's Verification Ownership Rate (VOR) is below 80%.
+- **N-10:** Never recommend studying pre-alpha or unmaintained languages
+  (such as Blood or Rattle) as active coursework.
+- **N-11:** Never propose more than one active systems build artifact at a
+  time.
+- **N-12:** Never assume prior advanced computer science knowledge or use
+  unexplained jargon when teaching a new topic.
 
 ### Ownership
 
-- The user owns requirements, implementation decisions, review,
-  verification, and final understanding.
+- The user owns specifications, invariants, implementation decisions,
+  review, test writing, verification, and final understanding.
 
 ## Fallbacks
 
 - If expected behavior is unclear, ask one focused question before editing.
 - If a GSoC date or rule is uncertain, check [References](#references).
-- If an official source cannot be checked, state that the fact is unverified.
+- If an official source cannot be checked, state that the fact is
+  unverified.
 - If completion evidence is missing, leave the task unchecked.
-- If a bug cannot be reproduced, report that and do not guess a fix.
+- If a bug cannot be reproduced, report that state and do not guess a fix.
 - If another contributor is working on an issue, do not start it.
 - If tests fail, report the failure and do not mark the task complete.
-- If repository instructions differ from this file's examples, follow the
+- If repository instructions differ from [Examples](#examples), follow the
   repository instructions.
 - If a lesson is locked, complete its prerequisite lesson first.
-- If academic work needs more time, reduce the weekly study hours.
+- If academic commitments require more time, reduce build-pipeline hours
+  and protect the academic floor first.
+- If a task combines two unfamiliar topics, split it into two sequential
+  tasks.
+- If a concept requires formal mathematical notation or advanced
+  terminology, explain it in ASD-STE100 Simplified Technical English first,
+  or follow the formal explanation with an ASD-STE100 translation.
+- If no pull request is merged by February 15, 2027, pivot the GSoC
+  allocation block into a deployed systems or verification artifact.
 
 ## Current state
 
-- Stage: Python Lessons 01 to 05 are complete.
-- Next lesson: [Lesson 06](#lesson-06-apis-and-json).
-- Next action: Build a small API client, understand the JSON response, and
-  record the implementation in `LOG.MD`.
+- Date of last state update: 2026-12-28.
+- Experience level: Beginner (default teaching style: ASD-STE100
+  Simplified Technical English).
+- Stage: Python Lessons 01 to 05 are complete (62.5% of lesson roadmap).
+- Mean guided lesson score: 94.4% (Lesson 01: 96.7%, Lesson 03: 92.0%,
+  Lesson 04: 94.0%, Lesson 05: 95.0%).
+- Lowest sub-score: `self` in Object-Oriented Programming (8.0/10).
+- Current Verification Ownership Rate (VOR): 0% on automated tests
+  (existing tests in `test_issue_dashboard.py` were generated by GitHub
+  Copilot Agent).
+- Current Production-to-Tutorial Ratio (PTR): 0.1:1.
+- Primary bottleneck: independent blank-file design, problem decomposition,
+  and manual test writing.
+- Next lesson: [Lesson 06: APIs and JSON](#lesson-06-apis-and-json).
+- Next immediate action: Execute
+  [Next-day plan (2026-12-28)](#next-day-plan-2026-12-28).
 - Open-source exploration: planned, not recorded as complete.
 - Open-source contributions: planned, none recorded as complete.
 
 ## Definitions
 
+- **ASD-STE100:** Simplified Technical English standard that uses short
+  sentences, active voice, and plain, unambiguous words for beginner
+  teaching.
 - **GSoC:** Google Summer of Code.
-- **Primary objective:** Build the skills, project evidence, and open-source
-  contribution history needed for a strong and honest GSoC 2027 application.
+- **Primary 3-year goal:** By December 2029, independently architect,
+  implement, and formally verify systems across memory/OS, compilers,
+  distributed storage, and AI verification harnesses with VOR >= 90%.
 - **Skill:** A repeatable procedure in
   [Procedural skills](#procedural-skills).
-- **Rule:** A numbered item in [Constraints](#constraints).
+- **Rule:** A numbered constraint in [Constraints](#constraints).
 - **Memory:** A recorded fact in [Long-term memory](#long-term-memory).
-- **Evidence:** Saved code, test results, notes, commits, pull requests, or
-  review records.
-- **Lesson:** One numbered unit of the Python learning sequence.
-- **Contribution:** A change, report, or improvement submitted to an
-  open-source project.
-- **API:** An interface that lets programs communicate.
-- **JSON:** A common format for exchanging structured data.
+- **Evidence:** Saved code, test outputs, mutation results, notes, commits,
+  pull requests, or review records.
+- **Lesson:** One numbered unit of the Python learning sequence in
+  [Lessons](#lessons).
+- **Contribution:** A change, bug report, test, or documentation
+  improvement submitted to an open-source repository.
+- **VOR (Verification Ownership Rate):** The weighted fraction of critical
+  behavioral invariants where the user independently specifies the rule
+  ($s_i = 1$), writes the test ($t_i = 1$), and explains the failure mode
+  ($e_i = 1$), defined as
+  $\text{VOR} = \sum w_i(s_i t_i e_i) / \sum w_i$.
+- **PTR (Production-to-Tutorial Ratio):** The ratio of engineering hours
+  spent on multi-file repositories, open-source codebases, or systems
+  artifacts compared to guided exercises.
+- **Mutation score:** The fraction of intentionally injected code defects
+  detected by the test suite, estimating statistical power ($1 - \beta$).
+- **Invariant:** A logical condition that must hold across all valid
+  program states or loop iterations.
+- **PMI:** Principle of Mathematical Induction, mapped directly to
+  recursive base cases, inductive hypotheses, and termination.
+- **TCB (Trusted Computing Base):** The underlying hardware, kernel,
+  compiler, or runtime components assumed correct outside a formal proof.
+- **Artifact:** A standalone, from-scratch systems build in
+  [5-artifact build pipeline](#5-artifact-build-pipeline).
+- **API:** An interface that enables structured communication between
+  software components.
+- **JSON:** JavaScript Object Notation, a structured text format for data
+  exchange.
 
 ## Long-term memory
 
 ### Goals
 
-- Become an engineer who can understand a problem, work inside an existing
-  system, make reliable changes, and explain the result.
-- Become useful in a real codebase while continuing to improve.
-- Do not wait to complete every Python topic before starting open source.
+- Long-term (3-year, Dec 2026 to Dec 2029): Reach top-tier systems and
+  formal verification engineering competence across the 5 core domains.
+- Medium-term (2027): Protect dual-degree CGPA, reach VOR >= 80%, complete
+  the 90-day systems bridge, and submit verified open-source contributions
+  targeting GSoC 2027.
+- Short-term (Dec 2026 to Jan 2027): Finish Python Lessons 06 to 08,
+  establish manual `pytest` testing, and transition permanently from guided
+  lessons to blank-file engineering.
 
-### Interests
+### Core technical domains
 
-- Current exploration areas: AI applications and developer tools.
-- Longer-term areas: data science, data-focused software, backend and API
-  development, and software engineering in mature repositories.
+1. Formal methods and mechanized proofs (PMI, invariants, `hypothesis`,
+   `Z3`, `TLA+`, `Lean 4`).
+2. Compilers, runtimes, and language design (C, Rust, LLVM, static
+   analysis, ownership checking).
+3. Hardware sympathy and performance (x86-64/ARM64 assembly reading, CPU
+   caches, memory allocators, `perf`, CUDA/Triton).
+4. Distributed systems and consensus (storage engines, WAL, LSM/B-Trees,
+   Raft, deterministic simulation testing).
+5. AI systems and verification harnesses (locked specifications,
+   proof-carrying code workflows, deterministic evals).
+
+### Scope boundaries: what to learn vs what not to learn
+
+Learn (high compounding value):
+
+- Core languages: C, Rust, Python (for testing, scripting, and ML glue),
+  and reading x86-64/ARM64 assembly.
+- Formal methods: preconditions, postconditions, PMI, loop invariants,
+  property-based testing (`hypothesis`), SMT (`Z3`), `TLA+`, and `Lean 4`.
+- Systems internals: virtual memory, syscalls, concurrency, filesystems,
+  networking, and storage engines.
+- Primary sources: *CS:APP*, *OSTEP*, *DDIA*, *Crafting Interpreters*,
+  RFCs, CPU manuals, and production source code (SQLite, Linux, LLVM).
+
+Do not learn (low ROI or premature):
+
+- Pre-alpha or unmaintained AI-native languages (Blood, Rattle) as active
+  study tracks; read papers passively on weekends only.
+- Frontend framework churn or repetitive CRUD web applications.
+- Unbounded competitive programming; cap DSA at 250 to 300 core patterns
+  paired with formal invariants.
+- Generic prompt-engineering courses or no-code wrapper tools.
+
+### Learning methodology: how to learn vs how not to learn
+
+How to learn:
+
+- Learn new concepts in ASD-STE100 Simplified Technical English first,
+  then map them to formal notation once understood.
+- Start projects from an empty directory without guided scaffolding.
+- Inspect one abstraction layer below (for example, `gcc -S -O2` assembly
+  for C code).
+- Use AI as an adversary to test specifications, never as the author of
+  tests while VOR < 80%.
+- Execute one active systems artifact at a time.
+- Benchmark performance against hardware limits and mutation scores.
+
+How not to learn:
+
+- Do not remain in guided tutorials after finishing Lesson 07.
+- Do not run more than three parallel tracks (academic floor, active build,
+  and daily DSA cap).
+- Do not accept passing AI-generated tests as proof of correctness.
 
 ### Verified progress
 
@@ -139,44 +264,46 @@ Apply this priority order when two instructions conflict:
 - Modules and packages: complete. Evidence: Mini Developer Toolkit.
 - Object-oriented programming: complete. Evidence: Developer Management
   System.
-- Testing and debugging: still developing. Some test cases exist in the
-  Issue Log Manager.
-- Basic Git and GitHub: clone, commit, push, and repositories.
+- C programming: in progress via 100-problem curriculum (pointers and
+  memory manipulation active).
+- Testing and debugging: developing. Four `unittest` cases exist in
+  `test_issue_dashboard.py`, generated with AI assistance (VOR = 0%).
+- Basic Git and GitHub: clone, commit, push, and repository management.
 
 ### Project: GitHub Issue Analyzer
 
 - Purpose: Process GitHub-style issue data.
 - Features: extract open issues, filter high-priority issues, count open
   issues, and return reusable results from functions.
-- Concepts: lists, dictionaries, loops, conditions, functions, return values.
+- Concepts: lists, dictionaries, loops, conditions, functions, return
+  values.
 
 ### Project: Issue Log Manager
 
 - Purpose: Store and retrieve issue labels using a text file.
 - Features: add labels through a menu, read saved issues from `issue.txt`,
   handle a missing log file, handle invalid numeric input, and reject empty
-  or whitespace-only labels in the refined implementation.
+  or whitespace-only labels.
 - Concepts: strings, file handling, exceptions, functions, loops,
   conditions, input validation.
-- Tests: four focused `unittest` cases, added with AI assistance. They do not
-  yet prove independent mastery of unit testing.
+- Tests: four `unittest` cases added by GitHub Copilot Agent; retained as
+  study reference only (VOR = 0%).
 
 ### Project: Mini Developer Toolkit
 
 - Purpose: Organize small utilities in a Python package.
-- Features: Text Analyzer (word and character counts), Number Utility (square
-  roots and even/odd checks), Random Generator (1 to 100), main menu, and
+- Features: Text Analyzer, Number Utility, Random Generator, main menu, and
   package-level imports through `toolkit/__init__.py`.
-- Concepts: modules, packages, imports, aliases, `__init__.py`, separation of
-  responsibilities.
+- Concepts: modules, packages, imports, aliases, `__init__.py`, separation
+  of responsibilities.
 
 ### Project: Developer Management System
 
 - Purpose: Model developer types using object-oriented programming.
-- Features: parent `Developer` class, `PythonDeveloper` and `JavaDeveloper`
-  child classes, username getter and setter with empty-value validation,
-  class-level platform information, inheritance through `super()`, overridden
-  `write_code()` methods, and common behavior through `start_coding()`.
+- Features: `Developer` parent class, `PythonDeveloper` and `JavaDeveloper`
+  child classes, validated username getter/setter, class-level platform
+  attribute, `super()`, overridden `write_code()`, and polymorphic
+  `start_coding()`.
 - Concepts: classes, objects, attributes, methods, `self`, encapsulation,
   inheritance, method overriding, polymorphism, modules.
 
@@ -184,215 +311,211 @@ Apply this priority order when two instructions conflict:
 
 - `README.md`: repository overview, project list, technology stack, and
   lesson sequence.
-- `LOG.MD`: lesson progress, assessments, project work, and AI-assisted
-  workflow.
-- `ROADMAP.md`: forward plan, milestones, readiness criteria, and dashboard.
+- `LOG.MD`: chronological progress, assessments, VOR records, and project
+  work.
+- `ROADMAP.md`: specifications, constraints, skills, 3-year plan, and
+  progress dashboard.
 
 ## Procedural skills
 
 ### Skill: learn a concept
 
-1. Learn the purpose of the concept.
-2. Study one small example.
-3. Write a small implementation yourself.
-4. Run it.
-5. Test normal and invalid inputs.
-6. Review the result.
-7. Record the learning in `LOG.MD`.
+1. Explain the purpose and failure mode of the concept in ASD-STE100
+   Simplified Technical English (Rule C-10).
+2. Study one minimal example.
+3. Implement a small version from a blank file without AI generation.
+4. Run the implementation on normal, boundary, and invalid inputs.
+5. Verify behavior using [Skill: verify code with VOR](#skill-verify-code-with-vor).
+6. Record the result and VOR score in `LOG.MD`.
 
-- Focus on what the code does and why it is needed.
-- If the concept is sufficient for a small task, move forward.
-- If a real problem exposes a gap, return to the concept.
+### Skill: verify code with VOR
+
+1. List $N$ critical behavioral invariants for the module before testing.
+2. Assign an integer criticality weight $w_i$ to each invariant (1 = low,
+   2 = medium, 3 = high).
+3. Write automated tests manually using `pytest` and plain `assert`
+   statements (do not delegate test writing while VOR < 80%).
+4. Run `pytest` and confirm all tests pass.
+5. Perform a manual mutation check: deliberately introduce $K$ defects
+   (for example, change `>` to `>=` or remove validation) one at a time.
+6. Re-run `pytest` for each defect and compute
+   $\text{Mutation Score} = \text{Mutants Killed} / K$.
+7. Confirm ability to explain each failure mode without AI assistance.
+8. Compute VOR and record both VOR and Mutation Score in `LOG.MD`.
+
+### Skill: write formal contracts for DSA
+
+1. Before writing code, state `Requires` (input preconditions) and
+   `Ensures` (output postconditions) as comments.
+2. For recursive functions, state the PMI Base Case, Inductive Hypothesis,
+   Inductive Step, and Termination Measure.
+3. For iterative loops, state the Loop Invariant that holds before, during,
+   and after execution.
+4. Encode preconditions and postconditions as runtime `assert` statements
+   during local practice.
+5. When in Phase C or later, encode core invariants in `hypothesis` or
+   `z3-solver`.
 
 ### Skill: use AI
 
-Follow this sequence:
+Follow this deterministic workflow (all teaching outputs must follow
+Rule C-10 in ASD-STE100 Simplified Technical English):
 
-1. Learn.
-2. Implement.
-3. Review.
-4. Delegate.
-5. Verify.
-6. Understand.
-7. Document.
+1. Specify: the user writes requirements and invariants.
+2. Implement: the user writes initial logic from a blank file.
+3. Review: use AI to inspect edge cases, complexity, or style.
+4. Delegate (restricted): delegate non-test boilerplate only after the
+   user understands the architecture. Never delegate tests while VOR < 80%.
+5. Verify: the user writes and runs tests and inspects `git diff`.
+6. Understand: the user explains all changed lines and failure modes.
+7. Document: record verified facts in `LOG.MD`.
 
-Tool roles:
+### Skill: execute daily engineering block
 
-- ChatGPT: explain concepts, review code, give hints, investigate errors.
-- GitHub Copilot Agent: implement defined changes, explain repository edits.
-- Git and GitHub: track changes and preserve a reviewable history.
-- AI-generated tests may be kept as learning references.
+1. Protect the academic floor first (KIIT and IIT Madras coursework).
+2. Allocate one focused 2-hour block to the single active priority.
+3. Isolate variables: do not introduce two unfamiliar tools in the same
+   task.
+4. Cap DSA at one problem per day (30 to 45 minutes) using
+   [Skill: write formal contracts for DSA](#skill-write-formal-contracts-for-dsa).
+5. End the block by updating `LOG.MD` with concrete evidence and VOR.
 
 ### Skill: explore a repository
 
 Select a repository that meets these conditions:
 
-- It is an active, public Python project.
-- It has a clear README and contribution guide.
-- It has installation and test instructions.
-- Its tools and concepts are close to the user's level.
-- It has issues or documentation tasks a new contributor can understand.
+- Active, public Python or C/Python systems project.
+- Clear `README.md`, `CONTRIBUTING.md`, and test instructions.
+- Aligned with at least one domain in
+  [Core technical domains](#core-technical-domains) (compilers, scientific
+  computing, databases, static analysis, or systems tooling).
 
 Then:
 
-1. Stay with one repository. Do not switch daily.
-2. Inspect `README.md`, `CONTRIBUTING.md`, and `LICENSE`.
-3. Inspect `pyproject.toml`, `setup.py`, or other configuration.
-4. Inspect source, test, example, and documentation folders.
-5. Read recent commits and open issues.
-6. Run [Skill: run a project](#skill-run-a-project).
-7. Run [Skill: trace a feature](#skill-trace-a-feature).
-8. Update the [repository log](#example-repository-exploration-log).
+1. Stay with one repository; do not switch daily.
+2. Inspect `README.md`, `CONTRIBUTING.md`, `LICENSE`, and build files
+   (`pyproject.toml`, `Makefile`, or `CMakeLists.txt`).
+3. Inspect source, test, and documentation directories.
+4. Read recent commits and open issues.
+5. Run [Skill: run a project](#skill-run-a-project).
+6. Run [Skill: trace a feature](#skill-trace-a-feature).
+7. Update the [repository log](#example-repository-exploration-log).
 
 ### Skill: run a project
 
-1. Clone the repository.
+1. Clone the repository (use WSL2 Ubuntu on Windows for Unix toolchains).
 2. Follow the repository's setup instructions.
-3. Create an isolated Python environment if the project requires one.
-4. Install the documented dependencies.
-5. Run the documented test command.
-6. Record any setup problem.
-
-- Do not change project files before the setup is understood.
+3. Create an isolated virtual environment (`venv` or `uv`).
+4. Install documented dependencies in editable mode if specified.
+5. Run the documented test suite (`pytest` or `unittest`).
+6. Record any setup errors before modifying code.
 
 ### Skill: trace a feature
 
-1. Pick one small feature or command.
-2. Find where the feature starts.
-3. Find the function or class that handles it.
-4. List the modules it imports.
-5. Identify the data it receives.
-6. Identify the result it returns or displays.
-7. Find the tests that cover it.
-8. Write a short explanation in notes.
+1. Select one small feature or CLI command.
+2. Locate its entry point.
+3. Trace the handling functions or classes and imported modules.
+4. Identify input data structures and return values.
+5. Locate the automated tests covering the feature.
+6. Write a concise trace summary in `LOG.MD`.
 
 ### Skill: select a first task
 
-Candidate task types: documentation corrections, reproducible bug reports,
-small test improvements, clear beginner issues, and narrow fixes.
+Candidate tasks: reproducible bug reports, missing edge-case tests, narrow
+bug fixes, and technical documentation corrections.
 
-1. Read the issue and its discussion.
-2. Search the repository for the relevant code.
-3. Check whether another contributor is working on it.
-4. Ask a focused question if expected behavior is unclear.
-5. Follow the project's contribution rules.
-
-- A `good first issue` label does not prove that a task is easy.
+1. Read the issue and all linked comments.
+2. Locate the relevant source files and tests.
+3. Verify no other contributor has claimed the issue.
+4. Ask one focused question if the specification is ambiguous.
+5. Follow the repository's contribution rules.
 
 ### Skill: make a contribution
 
 Before changing code:
 
-1. Read the README and contribution instructions.
-2. Understand the expected behavior.
-3. Check the current branch and working tree.
-4. Create a branch.
-5. Reproduce the issue when possible, or understand the requested change.
-6. Identify the smallest relevant part of the code.
+1. Sync local `main` with `upstream/main`.
+2. Create a dedicated feature branch from `main`.
+3. Reproduce the bug or verify the baseline test suite passes.
+4. Identify the smallest relevant code surface.
 
 While changing code:
 
-7. Make the smallest useful change.
-8. Use clear names and follow the project's style.
-9. Add or update tests when the change needs them.
+5. Make the smallest valid change.
+6. Follow repository formatting and naming conventions.
+7. Write or update tests manually to cover the changed behavior.
 
 Before opening a pull request:
 
-10. Run the relevant checks.
-11. Review `git diff`.
-12. Remove temporary debugging output.
-13. Check documentation changes.
-14. Write a clear commit message.
-15. Open a pull request with the project's template.
-16. Explain what changed and why. Link the related issue when appropriate.
-
-- A small pull request can be valuable.
+8. Run the full relevant test suite and linters.
+9. Inspect `git diff` line by line.
+10. Remove temporary print statements or debug artifacts.
+11. Write a clear commit message and open the PR using the repository
+    template, linking the issue.
 
 ### Skill: respond to review
 
 1. Read each review comment carefully.
-2. Ask for clarification when needed.
-3. Make and test the requested changes.
-4. Keep communication respectful and specific.
-5. Record the outcome and what the review taught.
+2. Ask for clarification if a requested change is ambiguous.
+3. Implement and test requested revisions.
+4. Keep communication concise, factual, and respectful.
+5. Record lessons learned in `LOG.MD`.
 
 ### Skill: evaluate an organization
 
-1. Check participation in the relevant GSoC year.
-2. Read its official project ideas.
-3. Identify its languages and frameworks.
-4. Read its contributor documentation.
-5. Check its issue tracker and recent activity.
-6. Find its communication channels.
-7. Read its expectations for new contributors.
-8. Read past project ideas and accepted proposals, where available.
-
-Compare each project idea:
-
-- Interest: Will it hold the user's interest for the full project period?
-- Skill fit: Are the required language and core concepts understood?
-- Learning gap: Can missing tools be learned in time?
-- Scope: Can the work be divided into clear milestones?
-- Community: Is communication with mentors and contributors possible?
-- Codebase: Can the project be installed, run, and inspected?
-- Contribution path: Is a small contribution possible before applying?
-
-- Prefer demonstrated understanding over an impressive-sounding project.
-- Do not choose an organization only because its name is well known.
+1. Verify participation in the target GSoC year.
+2. Read official project ideas and required languages.
+3. Filter for alignment with
+   [Core technical domains](#core-technical-domains); reject generic CRUD
+   projects unless no systems fit exists.
+4. Inspect issue tracker activity, contributor docs, and test suite health.
+5. Evaluate fit across: skill match, codebase buildability, milestone
+   clarity, community responsiveness, and pre-application contribution
+   path.
 
 ### Skill: build a shortlist
 
-1. Select a small number of candidate organizations.
-2. Read their official project ideas.
-3. Explore the codebases of the strongest candidates.
-4. Join their official community channels.
-5. Do initial research, then ask focused questions.
-6. Narrow the list by project fit and community feedback.
+1. Select 2 to 3 candidate organizations passing
+   [Skill: evaluate an organization](#skill-evaluate-an-organization).
+2. Read their official project ideas and clone their repositories.
+3. Run each repository's test suite locally.
+4. Join official community channels and ask researched questions only.
+5. Narrow to 1 primary organization based on codebase fit and feedback.
 
 ### Skill: write a proposal
 
-1. Read the official project idea.
-2. Read the relevant source code.
-3. Discuss unclear requirements with the community.
-4. Identify the current behavior.
-5. Describe the problem or missing capability.
-6. Define the proposed result.
-7. Divide the work into milestones.
-8. Estimate the work for each milestone.
-9. Identify dependencies and risks.
-10. Define how the result will be tested.
-11. Link prior contributions or project work.
-12. Ask for feedback before the deadline.
-13. Revise the proposal using useful feedback.
-14. Check official application requirements and dates.
-
-- Use the [proposal structure](#example-proposal-structure).
-- Explain actual work and what was learned from it.
+1. Read the official project idea and related source files.
+2. Clarify ambiguous requirements with maintainers.
+3. Document current behavior, problem statement, and proposed design.
+4. Break implementation into dated milestones with concrete deliverables.
+5. Define explicit verification and testing invariants for each milestone.
+6. Link verified prior contributions and repositories.
+7. Request maintainer feedback before the deadline and revise accordingly.
+8. Follow [Example: proposal structure](#example-proposal-structure).
 
 ### Skill: run a weekly review
 
-Answer these questions and record the answers in `LOG.MD`:
+Record answers to these items in `LOG.MD` every Sunday:
 
-1. What did I complete?
-2. What did I implement without copying a full solution?
-3. What did I debug?
-4. What code or documentation did I read in an existing repository?
-5. What did I ask or learn from the community?
-6. What is still unclear?
-7. What is the next smallest useful task?
+1. Completed lessons, artifacts, or PRs.
+2. Current VOR (%) and Mutation Score (%) for the week's code.
+3. Current PTR estimate (real repo/artifact hours vs tutorial hours).
+4. Bugs debugged and root causes identified.
+5. External source code or primary technical texts read.
+6. Unresolved technical gaps.
+7. Single smallest next task for Monday.
 
 ### Skill: update project files
 
-- If the repository overview or lesson status changes, update `README.md`.
-- After a lesson, milestone, contribution, or important learning event,
-  update `LOG.MD`.
-- If priorities, milestones, or the GSoC plan change, update `ROADMAP.md`.
-- If the official GSoC timeline changes, update [Schedule](#schedule).
-- Keep future tasks unchecked until completed.
+- Update `README.md` when repository structure or lesson status changes.
+- Update `LOG.MD` after every lesson, artifact milestone, PR, or VOR check.
+- Update `ROADMAP.md` when priorities, metrics, or plans change.
+- Update [Schedule](#schedule) whenever official GSoC dates are published.
+- Never check off a task without recorded evidence.
 
 ## Lessons
 
-Lesson order:
+Lesson order (Rule C-01: never reorder):
 
 1. Lesson 01, Functions and Dictionaries: complete.
 2. Lesson 02, Lists, Loops and Conditions: complete.
@@ -403,263 +526,274 @@ Lesson order:
 7. Lesson 07, Testing and Debugging: locked.
 8. Lesson 08, Practical Python Projects: locked.
 
+Rule: Finish Lessons 06 and 07 by 2027-01-04, then transition permanently
+from guided exercises to blank-file projects and systems artifacts.
+
 ### Lesson 06: APIs and JSON
 
 Status: next, unlocked.
 
-Purpose: Many Python projects use APIs to communicate with external services.
-
-Revise first:
-
-- Functions and return values.
-- Dictionaries and lists.
-- Loops and conditions.
-- Modules and imports.
-- Exception handling.
-- Basic request and response concepts.
+Purpose: Communicate with external services and parse structured JSON data.
 
 Learn:
 
-- What an API is.
-- What a client and server do.
-- HTTP requests and responses.
-- GET and POST methods.
-- URL paths and query parameters.
-- Request headers and bodies.
+- Client-server HTTP request and response cycle.
+- GET and POST methods, URL paths, query parameters, headers, and bodies.
 - Status codes 200, 400, 404, and 500.
-- JSON objects and arrays.
-- Reading JSON with the `json` module.
-- HTTP requests with a suitable library, such as `requests`.
-- Handling invalid responses, network errors, and failed status codes.
+- JSON parsing with `json` and HTTP requests with `requests`.
+- Handling timeouts, network errors, invalid JSON, and non-200 status
+  codes.
 
-Build a small API client:
+Build a small API client (blank file, no AI test generation):
 
-1. Send a GET request to a public test API.
-2. Check whether the request succeeded.
-3. Parse the JSON response.
-4. Extract selected fields.
-5. Display the result in a readable format.
-6. Handle a failed request without crashing.
-7. Add query parameters or a POST request to a test service.
+1. Send a GET request to a public API (for example, GitHub public repos).
+2. Verify HTTP status code and handle failures without crashing.
+3. Parse JSON response and extract selected fields into Python objects.
+4. Add query parameters or a POST test request.
 
 Completion evidence:
 
-- [ ] Explain the request and response cycle.
+- [ ] Explain the HTTP request and response cycle.
 - [ ] Explain the difference between GET and POST.
-- [ ] Read a JSON object and access its fields.
-- [ ] Convert JSON data into Python data structures.
-- [ ] Make a successful API request.
-- [ ] Handle at least one request or response error.
-- [ ] Save the code and usage instructions in the repository.
-- [ ] Record the work in `LOG.MD`.
+- [ ] Parse JSON into Python dictionaries and objects.
+- [ ] Handle at least one network or HTTP status error.
+- [ ] Save code and usage instructions in the repository.
+- [ ] Record the implementation in `LOG.MD`.
 
-Exit condition: The user can write and explain a small program that requests
-external data and processes its JSON response.
+Exit condition: The user can independently write and explain a Python API
+client that parses JSON and handles request failures.
 
 ### Lesson 07: Testing and Debugging
 
 Status: locked until Lesson 06 is complete.
 
-Purpose: Tests detect unexpected behavior. Debugging finds the cause of a
-failure.
+Purpose: Establish independent verification ownership (VOR >= 30%) and
+systematic debugging.
 
 Learn:
 
-- What a test verifies.
-- Unit tests and test cases.
-- `unittest` structure.
-- Test setup and cleanup.
-- `assertEqual`, `assertTrue`, and `assertRaises`.
-- Normal, boundary, and invalid inputs.
-- Test isolation and temporary files.
-- Basic mocking and patching.
-- Reading tracebacks.
-- Breakpoints and a debugger.
-- Reproducing and narrowing down a bug.
-- Running tests before and after a code change.
+- `pytest` test functions and plain `assert` statements.
+- `unittest` structure, `setUp`, `tearDown`, and `patch.object`.
+- Normal, boundary, and invalid input testing.
+- Test isolation with temporary directories/files.
+- Manual mutation testing (breaking code to verify test detection).
+- Reading tracebacks, setting breakpoints, and isolating root causes.
 
-Practice with the Issue Log Manager:
+Practice:
 
-1. Read each test in `test_issue_dashboard.py`.
-2. Explain what each test arranges, executes, and checks.
-3. Run the tests.
-4. Change one behavior and observe which test detects it.
-5. Add one test independently.
-6. Fix one deliberately introduced bug.
+1. Read and explain every test in `test_issue_dashboard.py`.
+2. Write at least 3 `pytest` tests manually for existing code.
+3. Introduce 3 deliberate bugs and verify tests catch them (mutation check).
+4. Debug one failing test using a debugger or traceback inspection.
 
 Completion evidence:
 
-- [ ] Explain the purpose of each existing test.
-- [ ] Run the test suite from the project directory.
-- [ ] Write at least one simple test independently.
-- [ ] Test an error or boundary case.
-- [ ] Read a traceback and identify the file and line.
-- [ ] Use a debugging method to inspect a value.
-- [ ] Explain why tests must not depend on the user's real data files.
-- [ ] Record the work in `LOG.MD`.
+- [ ] Explain each test in `test_issue_dashboard.py` without AI help.
+- [ ] Run `pytest` and `unittest` from the project directory.
+- [ ] Write at least 3 unit tests independently (VOR > 0%).
+- [ ] Record a manual mutation score on at least 3 injected defects.
+- [ ] Read a traceback and locate the exact failing file and line.
+- [ ] Explain why tests must be isolated from real data files.
+- [ ] Record the work and VOR score in `LOG.MD`.
 
-Exit condition: The user can write and run basic tests, understand failures,
-and investigate a bug with a repeatable process.
+Exit condition: The user independently writes, runs, and mutates unit tests
+and debugs failures without delegating tests to AI.
 
 ### Lesson 08: Practical Python Projects
 
 Status: locked until Lesson 07 is complete.
 
-Purpose: Combine earlier concepts in a project with a clear use case.
-
-Scope: more than one file and more than one concept, small enough to finish,
-clear enough to demonstrate.
-
-Select the project after Lessons 06 and 07. Options, not requirements:
-
-- API data collector.
-- Command-line issue tracker that uses external data.
-- Repository activity summary tool.
-- JSON data validator or formatter.
-- Small developer productivity tool.
+Purpose: Build a multi-file, blank-file Python project with manual tests
+and clean module boundaries.
 
 Required practices:
 
-1. Define the problem before writing code.
-2. Split responsibilities into modules.
-3. Use clear function and class names.
-4. Validate user input.
-5. Handle expected errors.
-6. Separate configuration from program logic where appropriate.
-7. Write tests for important behavior.
-8. Document setup and usage in a README.
-9. Write Git commits that describe the changes.
+1. Define specifications and invariants before writing code.
+2. Separate responsibilities across modules and classes.
+3. Validate inputs and handle expected exceptions.
+4. Write manual `pytest` tests achieving VOR >= 50%.
+5. Document setup, usage, and test commands in `README.md`.
+6. Maintain atomic Git commits.
 
 Completion evidence:
 
-- [ ] A working project with a clear purpose.
-- [ ] A readable repository structure.
-- [ ] A README with setup and usage instructions.
-- [ ] Tests for important behavior.
+- [ ] Working multi-file project built from a blank directory.
+- [ ] Manual `pytest` test suite with recorded VOR and Mutation Score.
 - [ ] Error handling for expected failures.
-- [ ] A Git history with meaningful development steps.
-- [ ] A short explanation of design and trade-offs.
-- [ ] A completed entry in `LOG.MD`.
+- [ ] Complete `README.md` and atomic Git history.
+- [ ] Design trade-offs and results recorded in `LOG.MD`.
 
-Exit condition: The user can build, test, document, and explain a small
-multi-file Python project.
+Exit condition: The user can independently design, build, test, and explain
+a multi-file Python project.
 
 ## Plans
 
-### Stages
+### 3-year strategic plan (2026 to 2029)
 
-1. Build foundations: Python, Git, GitHub, basic software development.
-2. Build practical ability: APIs, JSON, testing, debugging, small apps.
-3. Enter open source: understand repositories, communicate with maintainers,
-   make useful contributions.
-4. Prepare a GSoC proposal: select an organization and project, discuss the
-   idea, write a realistic implementation plan.
+Primary goal: By December 2029, independently architect, implement, and
+verify systems across the 5 core domains with VOR >= 90% and PTR >= 4:1.
 
-- Repository exploration may run in parallel with Lessons 06 to 08.
-- Keep the first repository tasks small.
+| Year | Core Objective | Target Artifacts and Milestones |
+| :--- | :--- | :--- |
+| **Year 1 (2027)** | Foundation and verification ownership | Finish Python Lessons 06 to 08; reach VOR >= 80%; build custom C `malloc`/`free` allocator; verify 5+ DSA algorithms in `Z3`; submit systems OSS PRs (GSoC 2027 attempt). |
+| **Year 2 (2028)** | Compilers and distributed systems | Build minimal OS kernel or RISC-V emulator; build statically typed compiler targeting LLVM IR or x86-64; build crash-safe KV store (WAL + LSM/B-Tree) with Raft verified in `TLA+`. |
+| **Year 3 (2029)** | Hardware limits, proofs, and AI harnesses | Complete mechanized proof in `Lean 4`; write and benchmark custom CUDA/Triton GPU kernels; build deterministic AI code-verification harness (locked specs + proof/test gate). |
+
+### 5-artifact build pipeline
+
+Execute sequentially; never run two artifacts concurrently (Rule N-11):
+
+1. **Artifact 0 (Bridge — Q1 2027):** Custom `malloc`/`free` memory
+   allocator in C (`sbrk`/`mmap`, free list, splitting, coalescing) with a
+   100,000-operation randomized stress harness.
+2. **Artifact 1 (Hardware/OS):** RISC-V CPU emulator and minimal preemptive
+   OS kernel in C or Rust.
+3. **Artifact 2 (Compilers):** Statically typed compiler lowering to LLVM
+   IR or x86-64 assembly with a basic type/ownership checker.
+4. **Artifact 3 (Distributed Storage):** Crash-safe transactional KV engine
+   (WAL + B-Tree/LSM) with Raft consensus verified in `TLA+` and tested via
+   deterministic simulation.
+5. **Artifact 4 (Formal Proofs):** Mechanized correctness proof of a
+   non-trivial algorithm or allocator invariant in `Lean 4` or `Z3`.
+6. **Artifact 5 (AI Compute and Harnesses):** Fused CUDA/Triton kernels
+   benchmarked against hardware memory bandwidth plus a locked-spec AI
+   agent verification harness.
+
+### 90-day engineering bridge (Jan to Mar 2027)
+
+- **Phase A (Days 1 to 14 — Dec 28, 2026 to Jan 10, 2027):** Complete
+  Python Lessons 06 and 07 manually; achieve VOR >= 30% using `pytest` and
+  manual mutation checks; complete C pointer, struct, and dynamic memory
+  problems.
+- **Phase B (Days 15 to 45 — Jan 11 to Feb 10, 2027):** Build Artifact 0
+  (custom C `malloc`/`free` allocator on Ubuntu/WSL2) with zero-overlap
+  stress verification; begin inspecting `gcc -S -O2` assembly and reading
+  *CS:APP*. Run parallel OSS repository exploration for GSoC 2027.
+- **Phase C (Days 46 to 90 — Feb 11 to Mar 28, 2027):** Install `z3-solver`
+  and `hypothesis` in Python; fuzz 5 DSA algorithms with 10,000 generated
+  inputs and prove boundary/overflow invariants in Z3. Execute GSoC
+  contributions and proposal if checkpoint passes.
+
+### VOR improvement timeline and ROI
+
+| Timestamp | VOR Target | Learned Concept Variable | Realistic ROI |
+| :--- | :--- | :--- | :--- |
+| **Dec 28, 2026 – Jan 4, 2027** | 0% -> 30% | `pytest` (`assert`), edge-case listing, manual mutation checks. | Ends blind trust in AI-generated tests; verifies pure Python functions independently. |
+| **Jan 2027** | 30% -> 60% | `pytest` fixtures, `pytest.raises`, `monkeypatch`, reading repo test suites. | Enables cloning external Python repos, running tests, and submitting valid PRs. |
+| **Feb – Mar 2027** | 60% -> 75% | Property-based testing (`hypothesis`), C stress harnesses, `ASan`/`Valgrind`. | Detects memory leaks and edge cases automatically; cuts debugging time by 50%+. |
+| **Apr – Dec 2027** | 75% -> 85% | SMT solving (`Z3`), formal `requires`/`ensures`, PMI and loop invariants. | Mathematical proof of core algorithm invariants; high differentiation for internships. |
+| **Jan – Dec 2028** | 85% -> 90% | Model checking (`TLA+`), deterministic simulation testing, static type checking. | Verification of concurrent and distributed systems before deployment. |
+| **Jan – Dec 2029** | 90% -> 95%+ | Mechanized proofs (`Lean 4`), hardware roofline invariants, AI guardrails. | Insulates career against AI code commoditization; qualifies for frontier systems/AI roles. |
+
+### Next-day plan (2026-12-28)
+
+Total duration: 2 hours. Variables isolated per Rule C-08.
+
+1. **Manual `pytest` on existing code (30 min):** Install `pytest`. Write
+   3 `assert` tests by hand for `get_open_issue` (Lesson 02) or `Developer`
+   (Lesson 05). Break 1 line deliberately and confirm `pytest` detects it.
+2. **Lesson 06 — APIs and JSON (60 min):** Write a standalone script using
+   `requests` to fetch public GitHub repository JSON and parse fields into
+   Python dictionaries. Handle request exceptions.
+3. **C pointers floor (30 min):** Complete 2 pointer/memory problems from
+   the C curriculum.
+4. **Log update:** Record exact VOR (target: 100% on the 3 manual tests)
+   and mutation result in `LOG.MD`.
+
+### Resource allocation and weekly study
+
+Time split across non-sleep engineering and study hours:
+
+- **40% — Academic floor:** KIIT B.Tech coursework, C fundamentals, and IIT
+  Madras BS maintenance. Non-negotiable minimum to protect CGPA.
+- **45% — Active build pipeline and GSoC:** Lessons 06 to 08 (until early
+  Jan 2027), then Artifact 0 (C allocator), Z3/Hypothesis, and systems OSS
+  contributions.
+- **15% — Python DSA with invariants:** Strict cap of 1 problem per day
+  (30 to 45 minutes) using
+  [Skill: write formal contracts for DSA](#skill-write-formal-contracts-for-dsa).
+- **0% active / weekend-only passive:** Tech news and pre-alpha languages
+  (Blood, Rattle).
 
 ### Schedule
 
-These periods are planning estimates. Official dates take priority.
+Estimated planning milestones (Rule N-06: official GSoC dates take
+priority):
 
-- Late December 2026: finish Lesson 06 preparation and begin APIs and JSON.
-  Evidence: API practice notes and a working exercise.
-- Early January 2027: complete Lesson 06 and begin Lesson 07.
-  Evidence: API client and JSON handling.
-- January 2027: complete testing and debugging fundamentals.
-  Evidence: tests understood, written, and run.
-- January to February 2027: complete Lesson 08 and explore repositories.
-  Evidence: one documented project and repository notes.
-- February 2027: narrow the organization shortlist.
-  Evidence: organization comparison and codebase exploration.
-- February to March 2027: contribute and discuss project ideas.
-  Evidence: contribution attempts and community feedback.
-- Official application period: write and submit a focused proposal.
-  Evidence: complete proposal submitted before the deadline.
-- Official coding period, if selected: follow the agreed plan.
-  Evidence: progress, tested milestones, and mentor communication.
-
-### Weekly study
-
-Baseline: 6 hours per week.
-
-- Current lesson or concept: 2 hours.
-- Coding practice: 1.5 hours.
-- Repository exploration: 1 hour.
-- GitHub and contribution work: 1 hour.
-- Weekly review and log: 0.5 hours.
-
-Adjustments:
-
-- Near a proposal or contribution deadline, move time to that work.
-- Do not skip sleep or essential academic work to keep the schedule.
+- 2026-12-28 to 2027-01-04: Finish Lesson 06 and Lesson 07; hit VOR >= 30%.
+- 2027-01-05 to 2027-01-15: Complete Lesson 08 or start Artifact 0; set up
+  WSL2 Ubuntu and clone 1 systems Python repository.
+- 2027-01-15 to 2027-02-15: Build Artifact 0 (C allocator) and submit 1 to
+  2 small PRs to a candidate GSoC repository.
+- **Decision checkpoint (2027-02-15):** If at least 1 PR is submitted and
+  the repo test suite runs locally, allocate the 45% block to GSoC 2027
+  proposals through March/April. Otherwise, treat 2027 as an environment
+  dry run and focus the 45% block on Artifact 0 and Phase C (`Z3`).
+- Official GSoC application period: Submit verified proposal if checkpoint
+  passed.
+- Post-April 2027: Execute Year 1 remaining targets and prepare Year 2
+  artifacts.
 
 ### Risks
 
-- If beginner topics take too long, finish the exercise and move forward.
-- If reliance on AI code grows, write the initial logic first, review agent
-  changes, run tests, and explain the final code.
-- If organization selection is late, explore repositories during lessons.
-- If a project only sounds advanced, check its codebase, requirements, and
-  mentor guidance.
-- If an issue is not understood, reproduce it and read the related code.
-- If no pull request is merged, also record codebase understanding,
-  discussions, tests, and review feedback.
-- If the week is overloaded, protect academic commitments.
-- If the application is not selected, continue learning and contributing.
+- **Bandwidth fragmentation:** Never run more than 3 tracks (academics,
+  active build/GSoC, daily DSA cap).
+- **Guided-vs-independent gap:** End structured Python tutorials after
+  Lesson 07; build from blank files.
+- **Correlated AI test failure:** Never let AI write tests for AI-written
+  code while VOR < 80% (Rule N-09).
+- **J-curve drop-off:** Expect manual testing to feel slower during Months
+  1 to 2; do not revert to AI-generated tests.
+- **Academic overload:** Reduce build-pipeline hours first; never sacrifice
+  CGPA floor or sleep.
+- **Non-selection in GSoC:** Continue the 5-artifact pipeline and open
+  source contributions without disruption.
 
 ### After the application cycle
 
-1. Continue contributing to projects the user understands and values.
-2. Improve the quality and scope of software projects.
-3. Build stronger testing, debugging, and design skills.
-4. Seek internships and collaborative engineering work.
-5. Keep a public record of meaningful work and lessons learned.
+1. Continue open-source contributions in systems, compilers, or scientific
+   Python repositories.
+2. Execute the Year 1 to Year 3 artifact pipeline sequentially.
+3. Maintain public proof-of-work with recorded VOR and benchmark results.
+4. Target systems, Applied AI, or Forward Deployed Engineer internships.
 
 ## Readiness criteria
 
-These criteria measure preparation. They do not guarantee acceptance.
-Selection depends on the organization, project, proposal, community fit, and
-application quality.
+These criteria measure engineering preparation. They do not guarantee GSoC
+acceptance (Rule N-07).
 
-### Target evidence by the application date
+### Technical and verification readiness
 
-- A public GitHub profile with clear, maintained project history.
-- At least one or two projects the user can explain and demonstrate.
-- Evidence of tracing an unfamiliar codebase.
-- Small, meaningful open-source contributions, where feasible.
-- Understanding of one or more GSoC organizations and their codebases.
-- Direct communication with the community, following its rules.
-- A proposal with a real project idea, realistic scope, and maintainer
-  feedback.
-
-### Technical readiness
-
-- [ ] Write and explain practical Python code.
-- [ ] Work with APIs and JSON.
-- [ ] Run and write basic tests.
-- [ ] Investigate errors and debug code.
-- [ ] Use Git to create and review focused changes.
-- [ ] Understand the code related to the proposed project.
+- [ ] Achieve VOR >= 60% across recent Python modules.
+- [ ] Write and run manual `pytest` suites with recorded mutation scores.
+- [ ] Work with APIs, JSON, and error handling independently.
+- [ ] Debug failures using tracebacks, debuggers, and memory sanitizers.
+- [ ] Use Git fork-and-PR workflows (`upstream`, branches, `git diff`).
+- [ ] Complete Artifact 0 (C memory allocator) with passing stress tests.
 
 ### Open-source readiness
 
-- [ ] Understand the repository's contribution process.
-- [ ] Explain the target issue or feature.
-- [ ] Communicate with the community appropriately.
-- [ ] Respond to feedback and revise work.
-- [ ] Describe own contributions accurately.
+- [ ] Set up and run an external repository test suite in WSL2/Ubuntu.
+- [ ] Trace an unfamiliar code path and document it in `LOG.MD`.
+- [ ] Communicate concisely with maintainers following community rules.
+- [ ] Open a focused pull request with manually written tests.
+- [ ] Respond to code review feedback and revise cleanly.
 
 ### Proposal readiness
 
-- [ ] The work matches an official idea or an agreed project direction.
-- [ ] The scope is clear and realistic.
-- [ ] Milestones have concrete deliverables.
-- [ ] The testing approach is defined.
-- [ ] The proposal reflects community feedback.
-- [ ] The schedule uses the official calendar.
+- [ ] Project aligns with official organization ideas and core domains.
+- [ ] Scope, milestones, and deliverables are concrete and realistic.
+- [ ] Verification and testing strategy is explicitly specified.
+- [ ] Proposal incorporates maintainer feedback and official dates.
 
 ## Progress dashboard
+
+### Metrics
+
+- VOR (Verification Ownership Rate): `0%` (Target Year 1: `80%`, Year 3:
+  `>= 90%`).
+- PTR (Production-to-Tutorial Ratio): `0.1:1` (Target Year 3: `>= 4:1`).
+- Mutation Score (latest project): `Not measured` (Target: `>= 80%`).
 
 ### Python lessons
 
@@ -672,13 +806,25 @@ application quality.
 - [ ] 07: Testing and Debugging
 - [ ] 08: Practical Python Projects
 
+### 90-day bridge and systems artifacts
+
+- [ ] Phase A: Manual `pytest` + manual mutation check (VOR >= 30%).
+- [ ] Phase B: Artifact 0 — Custom C `malloc`/`free` allocator + stress
+  harness.
+- [ ] Phase C: 5 DSA algorithms verified with `hypothesis` and `z3-solver`.
+- [ ] Artifact 1: RISC-V emulator or minimal OS kernel.
+- [ ] Artifact 2: Statically typed compiler (LLVM IR / x86-64).
+- [ ] Artifact 3: Crash-safe KV store + Raft verified in `TLA+`.
+- [ ] Artifact 4: Mechanized proof in `Lean 4`.
+- [ ] Artifact 5: Custom CUDA/Triton kernel + AI verification harness.
+
 ### Engineering practice
 
 - [x] Basic Git and GitHub workflow.
-- [ ] Explain the existing Issue Log Manager unit tests.
-- [ ] Write a unit test independently.
+- [ ] Explain all existing Issue Log Manager unit tests independently.
+- [ ] Write 3 `pytest` tests independently and run a mutation check.
+- [ ] Run an external Python repository locally in WSL2/Ubuntu.
 - [ ] Read and trace an unfamiliar Python code path.
-- [ ] Run an external Python repository locally.
 - [ ] Review a change using `git diff`.
 - [ ] Open a focused pull request.
 - [ ] Respond to a code review.
@@ -686,42 +832,75 @@ application quality.
 ### GSoC preparation
 
 - [ ] Review the official GSoC 2027 timeline and rules.
-- [ ] Identify candidate organizations.
+- [ ] Identify 2 to 3 domain-aligned candidate organizations.
 - [ ] Compare official project ideas.
-- [ ] Explore a candidate codebase.
-- [ ] Identify a project with a realistic skill fit.
+- [ ] Explore a candidate codebase locally.
 - [ ] Communicate with the relevant community.
-- [ ] Make a useful contribution where possible.
-- [ ] Prepare a project proposal.
-- [ ] Obtain feedback on the proposal.
-- [ ] Submit the application before the official deadline.
+- [ ] Submit at least 1 contribution before 2027-02-15 checkpoint.
+- [ ] Prepare, review, and submit the application before official deadline.
 
 ## Examples
 
-### Example: Git workflow
+### Example: manual pytest and mutation check
+
+```python
+# test_issues.py
+def calculate_average(a, b, c):
+    return (a + b + c) / 3
+
+
+def test_calculate_average_positive():
+    assert calculate_average(10, 20, 30) == 20.0
+
+
+def test_calculate_average_zero():
+    assert calculate_average(0, 0, 0) == 0.0
+```
 
 ```bash
-# Check the current branch and working tree
-git status
+# Install and run pytest
+python -m pip install pytest
+pytest -v
+```
+
+### Example: DSA formal contract with PMI
+
+```python
+def factorial(n: int) -> int:
+    # Requires: n >= 0
+    # Ensures: returns n! (product of integers 1..n, with 0! = 1)
+    # PMI Base Case: n == 0 -> returns 1 (correct)
+    # PMI Step: assumes factorial(n - 1) == (n - 1)!; returns n * (n - 1)!
+    # Termination: n strictly decreases by 1 toward 0
+    assert n >= 0, "Precondition failed: n must be non-negative"
+    if n == 0:
+        return 1
+    result = n * factorial(n - 1)
+    assert result >= 1, "Postcondition failed"
+    return result
+```
+
+### Example: Git fork-and-PR workflow
+
+```bash
+# Sync local main with upstream
+git fetch upstream
+git switch main
+git merge upstream/main
 
 # Create a branch for one focused change
 git switch -c fix/short-description
 
-# Review changes before committing
+# Inspect diff before committing
 git diff
 
-# Stage and commit the intended files
+# Stage, commit, and push
 git add path/to/file.py
 git commit -m "Fix: describe the change"
-
-# Push the branch
 git push -u origin fix/short-description
 ```
 
 ### Example: JSON parsing
-
-`json.loads()` turns a JSON string into Python data. Objects become
-dictionaries. Arrays become lists.
 
 ```python
 import json
@@ -735,9 +914,6 @@ print(data["issues"][0])
 
 ### Example: API request
 
-Check the API's documentation before using an endpoint in a project.
-Install `requests` in the project's virtual environment.
-
 ```bash
 python -m pip install requests
 ```
@@ -745,40 +921,52 @@ python -m pip install requests
 ```python
 import requests
 
-url = "https://jsonplaceholder.typicode.com/todos/1"
+url = "[https://api.github.com/users/25f3000007-code/repos](https://api.github.com/users/25f3000007-code/repos)"
 
 try:
     response = requests.get(url, timeout=10)
     response.raise_for_status()
-    todo = response.json()
-    print(todo["title"])
+    repos = response.json()
+    print(len(repos))
 except requests.RequestException as error:
     print(f"Request failed: {error}")
 ```
 
-### Example: run unit tests
+### Example: run unittest
 
 ```bash
-# Run one test module
 python -m unittest test_issue_dashboard.py
-
-# Discover and run tests in the current project
 python -m unittest discover
+```
+
+### Example: LOG.MD VOR entry template
+
+```markdown
+## Session Log — YYYY-MM-DD
+
+- Active track:
+- Artifact or lesson:
+- Invariants defined (N):
+- Manual tests written (pytest):
+- Mutants injected / killed (Mutation Score):
+- VOR score (%):
+- Failures debugged:
+- Next single task:
 ```
 
 ### Example: repository exploration log
 
 ```markdown
 - Repository (name and URL):
-- Purpose:
+- Core domain alignment:
 - Language and tools:
-- Setup:
+- Setup (WSL2/venv):
 - Architecture (folders and modules):
 - Feature traced:
-- Tests (how to run):
+- Tests (command and pass/fail):
 - First task:
 - Questions:
-- Contribution (branch, pull request, review, result):
+- Contribution (branch, PR, review, result):
 ```
 
 ### Example: proposal structure
@@ -788,26 +976,38 @@ python -m unittest discover
 2. Abstract
 3. Problem statement
 4. Current behavior
-5. Proposed solution
+5. Proposed solution and formal invariants
 6. Implementation plan and affected components
 7. Milestones with deliverables and dates
-8. Testing plan
+8. Verification and testing plan
 9. Risks and alternatives
-10. Relevant experience
+10. Relevant experience and prior contributions
 11. Availability and communication plan
 ```
 
 ## References
 
+- [ASD-STE100 Simplified Technical English](https://www.asd-ste100.org/):
+  controlled technical English standard for clear beginner instruction.
 - [Google Summer of Code](https://summerofcode.withgoogle.com/):
-  program information and timeline.
-- [GSoC guide](https://developers.google.com/open-source/gsoc):
-  guidance for contributors and organizations.
-- [Python documentation](https://docs.python.org/3/):
-  language and standard library.
-- [Python json module](https://docs.python.org/3/library/json.html):
-  JSON parsing and serialization.
-- [Requests](https://requests.readthedocs.io/en/latest/):
+  program information and official timeline.
+- [GSoC Contributor Guide](https://developers.google.com/open-source/gsoc):
+  official guidance for contributors and organizations.
+- [Python Documentation](https://docs.python.org/3/):
+  language reference and standard library.
+- [pytest Documentation](https://docs.pytest.org/):
+  test writing, assertions, and fixtures.
+- [Hypothesis Documentation](https://hypothesis.readthedocs.io/):
+  property-based testing for Python.
+- [Z3 Prover](https://github.com/Z3Prover/z3):
+  SMT solver and Python bindings (`z3-solver`).
+- [Requests Documentation](https://requests.readthedocs.io/en/latest/):
   HTTP requests in Python.
 - [GitHub Docs](https://docs.github.com/):
-  GitHub workflow and collaboration.
+  GitHub fork, pull request, and review workflows.
+- [OSTEP](https://pages.cs.wisc.edu/~remzi/OSTEP/):
+  *Operating Systems: Three Easy Pieces* (primary OS reference).
+- [TLA+ Home](https://lamport.azurewebsites.net/tla/tla.html):
+  formal specification and model checking for distributed systems.
+- [Lean 4 Documentation](https://lean-lang.org/):
+  theorem prover and dependently typed programming language.
