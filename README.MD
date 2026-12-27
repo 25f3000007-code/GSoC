@@ -31,8 +31,8 @@ The objective isn't just to learn syntax. It's to develop problem-solving skills
 | 02     | Lists, Loops & Conditions   | ✅ Complete |
 | 03     | Strings, Files & Exceptions | ✅ Complete |
 | 04     | Modules & Packages          | ✅ Complete |
-| 05     | Object-Oriented Programming | 🔓 Next     |
-| 06     | APIs & JSON                 | 🔒 Locked  |
+| 05     | Object-Oriented Programming | ✅ Complete |
+| 06     | APIs & JSON                 | 🔓 Next     |
 | 07     | Testing & Debugging         | 🔒 Locked  |
 | 08     | Practical Python Projects   | 🔒 Locked  |
 
@@ -79,6 +79,20 @@ A package-based command-line project that organizes reusable text, number and ra
 
 **Concepts applied:** Modules · Packages · Imports · Aliases · `__init__.py` · Separation of concerns
 
+### Developer Management System
+
+A multi-file object-oriented project that demonstrates inheritance and polymorphism across Python and Java developer types.
+
+**Features**
+
+- Create developer objects with platform and framework details.
+- Get and update developer usernames with empty-value validation.
+- Override child-class coding behavior.
+- Run common polymorphic behavior through `start_coding()`.
+- Separate class definitions from the application entry point.
+
+**Concepts applied:** Classes · Objects · `__init__()` · `self` · Encapsulation · Inheritance · `super()` · Method overriding · Polymorphism · Modules
+
 ## `05` — Repository Structure
 
 ```text
@@ -88,7 +102,8 @@ GSOC.exe/
 │   ├── Lesson-01/
 │   ├── Lesson-02/
 │   ├── Lesson-03/
-│   └── Lesson-04/
+│   ├── Lesson-04/
+│   └── Lesson-05/
 │
 │
 ├── LOG.MD
@@ -104,7 +119,8 @@ GSOC.exe/
 - [x] Learn file handling and exception handling.
 - [x] Build practical Python projects.
 - [x] Organize reusable code with modules and packages.
-- [ ] Begin Object-Oriented Programming with classes and objects.
+- [x] Learn Object-Oriented Programming with classes and objects.
+- [ ] Work with APIs and process JSON responses.
 - [ ] Explore open-source repositories.
 - [ ] Make meaningful open-source contributions.
 
