@@ -47,14 +47,3 @@ class JavaDeveloper(Developer):
 
 def start_coding(developer):
     return developer.write_code()
-
-
-
-
-
-    
-
-    
-
-    
-    
